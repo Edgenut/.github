@@ -1,8 +1,8 @@
-![Logo of Edgenut Systems, LLC](../assets/edgenut-logo.png)
+![Logo of Edgenut Systems, LLC](../assets/edgenut-logo.jpg)
 
 # Hi there 👋
 
-Edgenut Systems, LLC is an incubator company for developing early stage SaaS products on the Edge and Cloud environments.
+Edgenut Systems is an incubator company for developing early stage SaaS products on the Edge and Cloud environments.
 
 ## Non-Profit/Open Source Startups
 
