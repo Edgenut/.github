@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Plan — [Project Name]</title>
+<style>
+  /* ── Reset ──────────────────────────────────────────────────────────── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Page ───────────────────────────────────────────────────────────── */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.6; color: #1a1a1a;
+    background: #f5f5f5; padding: 2rem;
+  }
+  .container {
+    max-width: 900px; margin: 0 auto; background: #fff;
+    border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 3rem;
+  }
+
+  /* ── Headings ───────────────────────────────────────────────────────── */
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: .25rem; color: #111; }
+  .subtitle { color: #666; margin-bottom: 2.5rem; font-size: .95rem; }
+  h2 {
+    font-size: 1.2rem; font-weight: 600; color: #111;
+    margin: 2.5rem 0 .75rem; padding-bottom: .35rem;
+    border-bottom: 2px solid #e8e8e8;
+  }
+  h3 { font-size: 1rem; font-weight: 600; color: #333; margin: 1.5rem 0 .5rem; }
+
+  /* ── Body text ──────────────────────────────────────────────────────── */
+  p { margin-bottom: .75rem; color: #333; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: .75rem; }
+  li { margin-bottom: .3rem; color: #333; }
+
+  /* ── Inline code ────────────────────────────────────────────────────── */
+  p code, li code, td code {
+    background: #f0f0f0; border-radius: 3px; padding: .1em .35em;
+    font-size: .85em;
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    color: #c0392b;
+  }
+
+  /* ── Code blocks — Catppuccin Mocha ────────────────────────────────── */
+  pre {
+    background: #1e1e2e; color: #cdd6f4; border-radius: 6px;
+    padding: 1.25rem 1.5rem; overflow-x: auto;
+    font-size: .82rem; line-height: 1.5; margin: .75rem 0 1.25rem;
+  }
+  code { font-family: "SF Mono", "Fira Code", Consolas, monospace; }
+  pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+
+  /* Syntax colour tokens — add <span class="kw"> etc. inside <pre> */
+  .kw   { color: #cba6f7; }   /* keywords   — purple  */
+  .type { color: #fab387; }   /* types       — peach   */
+  .str  { color: #a6e3a1; }   /* strings     — green   */
+  .cmt  { color: #6c7086; }   /* comments    — overlay */
+  .num  { color: #f38ba8; }   /* numbers     — red     */
+
+  /* ── Directory tree ─────────────────────────────────────────────────── */
+  /* Same dark background as code blocks; coloured spans for each role.   */
+  .dir-tree {
+    background: #1e1e2e; color: #cdd6f4; border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    font-family: "SF Mono", "Fira Code", Consolas, monospace;
+    font-size: .82rem; line-height: 1.65; margin: .75rem 0 1.25rem;
+  }
+  .dir-tree .dir  { color: #89b4fa; }   /* blue  — directories */
+  .dir-tree .file { color: #a6e3a1; }   /* green — files       */
+  .dir-tree .cmt  { color: #6c7086; }   /* grey  — comments    */
+
+  /* ── Tables ─────────────────────────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; margin: .75rem 0 1.25rem; font-size: .9rem; }
+  th {
+    background: #f0f0f0; text-align: left; padding: .5rem .85rem;
+    font-weight: 600; color: #111; border: 1px solid #ddd;
+  }
+  td { padding: .45rem .85rem; border: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* ── Callout boxes ───────────────────────────────────────────────────── */
+  /* All four share the same left-border / rounded-right shape.            */
+  /* Usage: wrap content in <div class="phase|decision|concept|note">      */
+
+  /* Phase — blue. Use for numbered implementation steps. */
+  .phase {
+    background: #f8f9ff; border-left: 4px solid #4a6cf7;
+    border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1rem 0;
+  }
+  .phase h3 { margin-top: 0; color: #2a3bbf; }
+  .phase p  { margin-bottom: 0; }
+
+  /* Decision — amber. Use for architectural or design choices. */
+  .decision {
+    background: #fffbf0; border-left: 4px solid #f0a500;
+    border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1rem 0;
+  }
+  .decision h3 { margin-top: 0; color: #8a5a00; }
+
+  /* Concept — green. Use for explaining a core idea or analogy. */
+  .concept {
+    background: #f0faf4; border-left: 4px solid #2e8b57;
+    border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1rem 0;
+  }
+  .concept h3 { margin-top: 0; color: #1a5c38; }
+  .concept p  { margin-bottom: .5rem; }
+  .concept p:last-child { margin-bottom: 0; }
+
+  /* Note — indigo. Use for caveats, reminders, or cross-references. */
+  .note {
+    background: #f0f4ff; border-left: 4px solid #6366f1;
+    border-radius: 0 6px 6px 0; padding: .75rem 1.25rem; margin: .75rem 0;
+    font-size: .9rem; color: #333;
+  }
+
+  /* ── Risk badges ─────────────────────────────────────────────────────── */
+  /* Inline pill rendered next to a phase heading or table cell.            */
+  /* Usage: <span class="badge badge-low|badge-medium|badge-high">          */
+  .badge {
+    display: inline-block; padding: .15em .55em; border-radius: 4px;
+    font-size: .75rem; font-weight: 600; margin-left: .4rem; vertical-align: middle;
+  }
+  .badge-low    { background: #d4edda; color: #155724; }
+  .badge-medium { background: #fff3cd; color: #856404; }
+  .badge-high   { background: #f8d7da; color: #721c24; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       HEADER
+       One-line title + one-sentence subtitle.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h1>[Project Name] — Plan</h1>
+  <p class="subtitle">One sentence describing the goal and the key constraint or approach.</p>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       OVERVIEW
+       2–4 sentences. What exists today, what changes, why it's tractable.
+       Follow with a table mapping the major source units to their role and
+       size — gives reviewers an instant sense of scope.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Overview</h2>
+  <p>Describe the current system and the proposed change in plain language. State
+  the key architectural reason the plan is feasible (e.g. "the pipeline maps
+  cleanly to Go idioms", "the data model is a 1-for-1 relational schema").</p>
+
+  <table>
+    <tr><th>Component</th><th>Size</th><th>Role</th></tr>
+    <tr><td><code>component-a</code></td><td>~1,200 lines</td><td>What it does — largest unit</td></tr>
+    <tr><td><code>component-b</code></td><td>~800 lines</td><td>What it does</td></tr>
+    <tr><td><code>component-c</code></td><td>~400 lines</td><td>What it does</td></tr>
+    <tr><td>Misc</td><td>~500 lines</td><td>Supporting utilities</td></tr>
+  </table>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       CONCEPT (optional)
+       Use this box when a core idea needs an analogy or mental model.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Core Concept — [Name]</h2>
+
+  <div class="concept">
+    <h3>Analogy</h3>
+    <p>Explain the concept using a comparison the reader already knows.
+    "X is structurally equivalent to Y in Z. Just as…"</p>
+    <p>Then describe how the analogy maps to this project specifically.</p>
+  </div>
+
+  <h3>Technical detail</h3>
+  <p>Follow the concept box with a code example if the idea benefits from it.</p>
+  <pre><code><span class="kw">type</span> Thing <span class="kw">struct</span> {
+    Name     <span class="type">string</span>
+    Children []*Thing
+    Deps     []*Thing   <span class="cmt">// declared dependencies, in order</span>
+}</code></pre>
+
+  <div class="note">Use a note box for a non-obvious consequence or constraint that
+  reviewers need to hold in mind when evaluating later sections.</div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       DATA / ARCHITECTURE
+       One comparison table showing two or more approaches.
+       Conclude with a recommendation sentence.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Architecture — [Area of Choice]</h2>
+
+  <p>Briefly frame the tradeoff. Then present the comparison table.</p>
+
+  <table>
+    <tr><th>Approach</th><th>Pros</th><th>Cons</th></tr>
+    <tr>
+      <td><strong>Option A</strong></td>
+      <td>Advantage 1; advantage 2</td>
+      <td>Drawback</td>
+    </tr>
+    <tr>
+      <td><strong>Option B</strong></td>
+      <td>Advantage</td>
+      <td>Drawback 1; drawback 2</td>
+    </tr>
+  </table>
+
+  <p><strong>Recommendation:</strong> State the chosen option and the one-line reason.</p>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       MODULE / DIRECTORY STRUCTURE
+       Use the dir-tree block. Colour: .dir (blue), .file (green), .cmt (grey).
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Structure</h2>
+
+  <div class="dir-tree">
+<span class="dir">project/</span>
+├── <span class="dir">cmd/</span>
+│   └── <span class="dir">app/</span>
+│       └── <span class="file">main.go</span>          <span class="cmt"># entry point</span>
+├── <span class="dir">internal/</span>
+│   ├── <span class="dir">layer-a/</span>             <span class="cmt"># what this layer does</span>
+│   ├── <span class="dir">layer-b/</span>             <span class="cmt"># what this layer does</span>
+│   └── <span class="dir">layer-c/</span>             <span class="cmt"># what this layer does</span>
+└── <span class="file">go.mod</span>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       LIBRARY / DEPENDENCY REPLACEMENTS
+       Left column: what's being replaced. Right: what replaces it.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Dependencies</h2>
+
+  <table>
+    <tr><th>Current</th><th>Replacement</th><th>Notes</th></tr>
+    <tr><td><code>old-lib-a</code></td><td><code>stdlib/pkg</code></td><td>No new dep</td></tr>
+    <tr><td><code>old-lib-b</code></td><td><code>vendor/pkg@v1</code></td><td>See decision §N</td></tr>
+  </table>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       PHASES
+       One .phase box per numbered step. Badge indicates risk/complexity.
+       Badges: badge-low (green) · badge-medium (amber) · badge-high (red)
+       Each phase: what package/area, what functions, estimated line count.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Phases</h2>
+
+  <div class="phase">
+    <h3>Phase 1 — [Name] <span class="badge badge-low">Low</span></h3>
+    <p><code>internal/layer-a</code>: what gets built. List the key functions or
+    types. State the estimated line count. ~150 lines.</p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 2 — [Name] <span class="badge badge-medium">Medium</span></h3>
+    <p><code>internal/layer-b</code>: what gets built.</p>
+    <ul>
+      <li>Sub-task one</li>
+      <li>Sub-task two</li>
+      <li>Sub-task three</li>
+    </ul>
+    <p>Estimated ~300 lines.</p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 3 — [Name] <span class="badge badge-high">High</span></h3>
+    <p><code>internal/layer-c</code>: what gets built. This is the largest unit;
+    describe the main complexity and any concurrency considerations.
+    Estimated ~800–1,000 lines.</p>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       KEY DECISIONS
+       One .decision box per open question. State the options, then the
+       recommendation with a one-line rationale.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Key Decisions</h2>
+
+  <div class="decision">
+    <h3>1. [Decision title]</h3>
+    <p>Frame the choice in one sentence. Then:</p>
+    <ul>
+      <li><strong>Option A</strong> — tradeoff</li>
+      <li><strong>Option B</strong> — tradeoff</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Option A, because one-line rationale.</p>
+  </div>
+
+  <div class="decision">
+    <h3>2. [Decision title]</h3>
+    <p>Frame the choice. Two options, one recommendation.</p>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       EFFORT SUMMARY
+       One row per phase. Columns: phase number, package, estimated lines,
+       complexity badge. Final row: totals.
+       ════════════════════════════════════════════════════════════════════ -->
+  <h2>Effort Summary</h2>
+
+  <table>
+    <tr><th>Phase</th><th>Package</th><th>Est. Lines</th><th>Complexity</th></tr>
+    <tr><td>1</td><td><code>internal/layer-a</code></td><td>~150</td><td><span class="badge badge-low">Low</span></td></tr>
+    <tr><td>2</td><td><code>internal/layer-b</code></td><td>~300</td><td><span class="badge badge-medium">Medium</span></td></tr>
+    <tr><td>3</td><td><code>internal/layer-c</code></td><td>~900</td><td><span class="badge badge-high">High</span></td></tr>
+    <tr><td colspan="2"><strong>Total</strong></td><td><strong>~1,350</strong></td><td></td></tr>
+  </table>
+
+  <p>Close with one sentence on the expected size change vs. the original, and why.</p>
+
+</div>
+</body>
+</html>
