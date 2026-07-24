@@ -20,7 +20,9 @@
   }
 
   /* ── Headings ───────────────────────────────────────────────────────── */
-  h1 { font-size: 2rem; font-weight: 700; margin-bottom: .25rem; color: #111; }
+  .plan-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .25rem; }
+  .plan-header img { height: 30px; width: auto; flex-shrink: 0; }
+  h1 { font-size: 2rem; font-weight: 700; color: #111; }
   .subtitle { color: #666; margin-bottom: 2.5rem; font-size: .95rem; }
   h2 {
     font-size: 1.2rem; font-weight: 600; color: #111;
@@ -133,7 +135,10 @@
        HEADER
        One-line title + one-sentence subtitle.
        ════════════════════════════════════════════════════════════════════ -->
-  <h1>[Project Name] — Plan</h1>
+  <div class="plan-header">
+    <img src="https://raw.githubusercontent.com/Edgenut/.github/refs/heads/main/assets/edgenut-logo.png" alt="Edgenut">
+    <h1>[Project Name] — Plan</h1>
+  </div>
   <p class="subtitle">One sentence describing the goal and the key constraint or approach.</p>
 
 
